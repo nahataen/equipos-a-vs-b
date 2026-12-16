@@ -188,7 +188,7 @@ function App() {
 
         {activeSection === 'ruleta' && (
           <div className="lg-grid">
-            <div className="lg-col">
+            <div className="lg-col lg-col-selector">
               <MatchSelectorCard
                 allPlayers={roster.allPlayers}
                 activeIds={roster.activeIds}

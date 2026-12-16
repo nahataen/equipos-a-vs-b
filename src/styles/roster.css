@@ -161,13 +161,47 @@
   color: var(--accent-rival);
 }
 
-/* Ruleta player selector grid */
+/* Ruleta player selector grid + equal-height scroll */
+.lg-selector-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
 .lg-selector-search {
   margin-bottom: 14px;
+  flex-shrink: 0;
 }
 
 .lg-search-field input {
   padding-right: 44px;
+}
+
+.lg-selector-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 4px;
+  overscroll-behavior: contain;
+}
+
+@media (min-width: 961px) {
+  .lg-col-selector {
+    position: relative;
+    min-height: 460px;
+  }
+
+  .lg-col-selector .lg-selector-panel {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+@media (max-width: 960px) {
+  .lg-selector-scroll {
+    max-height: 340px;
+  }
 }
 
 .lg-selector-grid {

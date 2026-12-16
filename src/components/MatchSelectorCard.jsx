@@ -45,7 +45,7 @@ export function MatchSelectorCard({
   }
 
   return (
-    <section className="lg-panel lg-panel-grow">
+    <section className="lg-panel lg-panel-grow lg-selector-panel">
       <div className="lg-panel-head">
         <div className="lg-panel-title-wrap">
           <span className="material-symbols-rounded lg-panel-icon" aria-hidden="true">how_to_reg</span>
@@ -98,41 +98,43 @@ export function MatchSelectorCard({
             </div>
           </form>
 
-          {filteredPlayers.length === 0 ? (
-            <p className="lg-empty-note">No se encontró ningún jugador con "{query.trim()}".</p>
-          ) : (
-            <div className="lg-selector-grid">
-              {filteredPlayers.map((p) => {
-                const isSelected = activeIds.includes(p.id)
-                return (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => handleToggle(p.id, isSelected)}
-                    disabled={!isAdmin}
-                    aria-pressed={isSelected}
-                    className={`lg-selector-item ${isSelected ? 'is-selected' : ''}`}
-                    title={
-                      !isAdmin
-                        ? p.name
-                        : isSelected
-                          ? `Quitar a ${p.name} del partido`
-                          : `Seleccionar a ${p.name} para jugar`
-                    }
-                  >
-                    <PlayerAvatarThumb player={p} size="sm" />
-                    <span className="lg-selector-text">
-                      <span className="lg-selector-name">{p.name}</span>
-                      <span className="lg-selector-rank">{rankShort(getRank(getPuntos(p)))}</span>
-                    </span>
-                    <span className="material-symbols-rounded lg-selector-check" aria-hidden="true">
-                      {isSelected ? 'check_circle' : 'radio_button_unchecked'}
-                    </span>
-                  </button>
-                )
-              })}
-            </div>
-          )}
+          <div className="lg-selector-scroll">
+            {filteredPlayers.length === 0 ? (
+              <p className="lg-empty-note">No se encontró ningún jugador con "{query.trim()}".</p>
+            ) : (
+              <div className="lg-selector-grid">
+                {filteredPlayers.map((p) => {
+                  const isSelected = activeIds.includes(p.id)
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => handleToggle(p.id, isSelected)}
+                      disabled={!isAdmin}
+                      aria-pressed={isSelected}
+                      className={`lg-selector-item ${isSelected ? 'is-selected' : ''}`}
+                      title={
+                        !isAdmin
+                          ? p.name
+                          : isSelected
+                            ? `Quitar a ${p.name} del partido`
+                            : `Seleccionar a ${p.name} para jugar`
+                      }
+                    >
+                      <PlayerAvatarThumb player={p} size="sm" />
+                      <span className="lg-selector-text">
+                        <span className="lg-selector-name">{p.name}</span>
+                        <span className="lg-selector-rank">{rankShort(getRank(getPuntos(p)))}</span>
+                      </span>
+                      <span className="material-symbols-rounded lg-selector-check" aria-hidden="true">
+                        {isSelected ? 'check_circle' : 'radio_button_unchecked'}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+            )}
+          </div>
         </>
       )}
     </section>
