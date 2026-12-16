@@ -9,9 +9,10 @@ const loadStoredBans = () => {
   try {
     const parsed = JSON.parse(localStorage.getItem(LS_BANS) ?? 'null')
     if (parsed && Array.isArray(parsed.A) && Array.isArray(parsed.B)) {
+      const valid = (arr) => arr.filter((c) => Number(c?.id) > 0 && Number(c?.id) < 1000).slice(0, MAX_BANS_PER_TEAM)
       return {
-        A: parsed.A.slice(0, MAX_BANS_PER_TEAM),
-        B: parsed.B.slice(0, MAX_BANS_PER_TEAM),
+        A: valid(parsed.A),
+        B: valid(parsed.B),
       }
     }
   } catch {

@@ -30,7 +30,11 @@ export async function fetchChampions() {
   }
   const raw = await res.json()
   const list = (Array.isArray(raw) ? raw : [])
-    .filter((c) => Number(c.id) > 0 && c.name)
+    .filter((c) => {
+      const id = Number(c.id)
+      const alias = c.alias ?? ''
+      return id > 0 && id < 1000 && !alias.includes('_') && Boolean(c.name)
+    })
     .map((c) => ({
       id: Number(c.id),
       name: c.name,
