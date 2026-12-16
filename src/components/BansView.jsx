@@ -54,7 +54,7 @@ function BanTeamColumn({ side, label, list, isActive, onSelectSide, onRemoveBan 
                 onSelectSide(side)
               }
             }}
-            title={champ ? `Quitar baneo a ${champ.name}` : `Seleccionar espacio ${idx + 1} (${label})`}
+            title={champ ? `Quitar baneo a ${champ.name}` : `Elegir baneo para ${label}`}
           >
             <span className="lg-ban-slot-img-wrap">
               {champ ? (
@@ -70,7 +70,17 @@ function BanTeamColumn({ side, label, list, isActive, onSelectSide, onRemoveBan 
                 </span>
               )}
             </span>
-            <span className="lg-ban-slot-name">{champ ? champ.name : `Ban ${idx + 1}`}</span>
+            <span className="lg-ban-slot-info">
+              <span className="lg-ban-slot-name">{champ ? champ.name : 'Sin baneo'}</span>
+              <span className="lg-ban-slot-sub">
+                {champ ? 'Toca para quitar' : 'Toca un campeón abajo'}
+              </span>
+            </span>
+            {champ && (
+              <span className="material-symbols-rounded lg-ban-slot-remove" aria-hidden="true">
+                close
+              </span>
+            )}
           </button>
         ))}
       </div>
@@ -137,7 +147,7 @@ export function BansView({
       </div>
 
       <p className="lg-subtitle">
-        Elige un equipo y toca los campeones para banearlos (5 por lado). Se limpian automáticamente al registrar al ganador del partido o al pulsar Finalizar y limpiar.
+        Cada equipo banea 1 campeón (1 por lado). Se limpian automáticamente al registrar al ganador del partido o al pulsar Finalizar y limpiar.
       </p>
 
       <div className="lg-bans-board">

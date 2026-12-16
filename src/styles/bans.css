@@ -76,24 +76,25 @@
 }
 
 .lg-ban-slots {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 8px;
 }
 
 .lg-ban-slot {
   position: relative;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 4px;
-  padding: 5px 4px;
-  border-radius: 11px;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 12px;
   border: 1px dashed rgba(255, 255, 255, 0.16);
   background: rgba(8, 12, 20, 0.36);
   color: var(--text-muted);
   cursor: pointer;
   min-width: 0;
+  text-align: left;
   transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
 }
 
@@ -112,10 +113,11 @@
   position: relative;
   width: 44px;
   height: 44px;
-  border-radius: 9px;
+  border-radius: 10px;
   overflow: hidden;
   display: grid;
   place-items: center;
+  flex-shrink: 0;
   background: rgba(255, 255, 255, 0.04);
 }
 
@@ -147,19 +149,45 @@
 }
 
 .lg-ban-slot-empty-icon {
-  font-size: 18px;
+  font-size: 20px;
   opacity: 0.45;
 }
 
+.lg-ban-slot-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
 .lg-ban-slot-name {
-  width: 100%;
-  text-align: center;
-  font-size: 11px;
+  font-family: var(--font-display);
+  font-size: 14px;
   font-weight: 600;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.lg-ban-slot:not(.is-filled) .lg-ban-slot-name {
+  color: var(--text-secondary);
+}
+
+.lg-ban-slot-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.lg-ban-slot-remove {
+  font-size: 18px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.lg-ban-slot.is-filled:hover .lg-ban-slot-remove {
+  color: var(--accent-rival);
 }
 
 @media (max-width: 780px) {

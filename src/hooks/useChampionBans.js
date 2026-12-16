@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { fetchChampions } from '../services/championsApi.js'
 
-export const MAX_BANS_PER_TEAM = 5
+export const MAX_BANS_PER_TEAM = 1
 const LS_BANS = 'equipos_ab_bans_v1'
 const EMPTY_BANS = { A: [], B: [] }
 
