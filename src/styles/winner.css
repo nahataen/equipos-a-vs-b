@@ -1,0 +1,204 @@
+/* Match Winner Banner, Confetti, and Recent History Winner Chips */
+.lg-thumb-xs {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+}
+
+.lg-thumb-xs .lg-thumb-placeholder .material-symbols-rounded {
+  font-size: 15px;
+}
+
+.lg-winner-banner {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-card);
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.18), rgba(56, 189, 248, 0.14));
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.lg-winner-banner.is-saved {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(52, 211, 153, 0.12));
+  border-color: rgba(56, 189, 248, 0.34);
+}
+
+.lg-winner-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lg-winner-icon {
+  font-size: 26px;
+  color: var(--semantic-win);
+  flex-shrink: 0;
+}
+
+.lg-winner-heading {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 15px;
+}
+
+.lg-winner-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.lg-winner-players {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.lg-winner-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 5px;
+  border-radius: 11px;
+  background: rgba(8, 12, 20, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.lg-winner-chip-name {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.lg-winner-chip-lp {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--semantic-win);
+}
+
+.lg-confetti {
+  position: relative;
+  overflow: hidden;
+}
+
+.lg-confetti-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lg-confetti-particles i {
+  position: absolute;
+  top: -10px;
+  width: 6px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--semantic-win);
+  animation: lgConfettiFall 1.6s ease-in infinite;
+}
+
+.lg-confetti-particles i:nth-child(3n) {
+  background: var(--accent-primary);
+}
+
+.lg-confetti-particles i:nth-child(3n+1) {
+  background: var(--accent-rival);
+}
+
+@keyframes lgConfettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0.95; }
+  100% { transform: translateY(130px) rotate(300deg); opacity: 0; }
+}
+
+.lg-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 4px;
+  overscroll-behavior: contain;
+}
+
+.lg-history-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lg-history-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lg-history-icon {
+  font-size: 17px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.lg-history-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.lg-history-team {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.lg-history-team.is-a {
+  color: var(--accent-primary);
+}
+
+.lg-history-team.is-b {
+  color: var(--accent-rival);
+}
+
+.lg-history-deltas {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.lg-history-winners {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lg-history-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px 3px 4px;
+  border-radius: 9px;
+  background: rgba(8, 12, 20, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lg-history-chip-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}

@@ -1,5 +1,13 @@
 import { LP_LOSS, LP_WIN, LOSS_PTS, WIN_PTS } from '../utils/ranking.js'
 import { PlayerAvatarThumb } from './PlayerAvatarThumb.jsx'
+import '../styles/winner.css'
+
+const resolveEntryPlayers = (ids = [], names = [], playerMap) => {
+  if (ids.length > 0) {
+    return ids.map((id, idx) => playerMap.get(id) ?? { id, name: names[idx] ?? 'Jugador' })
+  }
+  return names.map((name, idx) => ({ id: `${name}-${idx}`, name }))
+}
 
 export function WinnerCard({
   allPlayers = [],
@@ -13,17 +21,38 @@ export function WinnerCard({
 }) {
   const latest = winHistory[0]
   const playerMap = new Map(allPlayers.map((p) => [p.id, p]))
-  const activeWinners = lastWinner === 'A' ? teamA : teamB
+  const showFeaturedBanner = Boolean(latest && (lastWinner || teamA.length === 0))
+  const featuredSide = lastWinner ?? latest?.winner
+
+  const liveWinners = lastWinner ? (lastWinner === 'A' ? teamA : teamB) : []
+  const liveLosers = lastWinner ? (lastWinner === 'A' ? teamB : teamA) : []
+
   const winners =
-    activeWinners.length > 0
-      ? activeWinners
-      : (latest?.ids ?? []).map((id, idx) => playerMap.get(id) ?? { id, name: latest?.names?.[idx] ?? 'Jugador' })
-  const losers = lastWinner === 'A' ? teamB : teamA
+    liveWinners.length > 0
+      ? liveWinners.map((p) => playerMap.get(p.id) ?? p)
+      : resolveEntryPlayers(latest?.ids, latest?.names, playerMap)
+
+  const losers =
+    liveLosers.length > 0
+      ? liveLosers.map((p) => playerMap.get(p.id) ?? p)
+      : resolveEntryPlayers(latest?.loserIds, latest?.loserNames, playerMap)
 
   const formatDeltaSummary = (arr, fallback) => {
+    if (arr.length === 0) return `${fallback > 0 ? '+' : ''}${fallback}`
     const vals = [...new Set(arr.map((p) => latest?.deltas?.[p.id] ?? fallback))]
     return vals.map((v) => `${v > 0 ? '+' : ''}${v}`).join('/')
   }
+
+  const formatHistoryDelta = (h) => {
+    if (h.deltas && h.ids?.length) {
+      return [...new Set(h.ids.map((id) => h.deltas[id]).filter((v) => v !== undefined))]
+        .map((v) => `${v > 0 ? '+' : ''}${v}`)
+        .join('/')
+    }
+    return `+${h.deltaW ?? WIN_PTS}/−${-(h.deltaL ?? -LOSS_PTS)}`
+  }
+
+  const historyItems = showFeaturedBanner ? winHistory.slice(1) : winHistory
 
   return (
     <section className="lg-panel">
@@ -65,23 +94,31 @@ export function WinnerCard({
         <p className="lg-subtitle" style={{ marginTop: 10 }}>Solo el admin registra el resultado oficial.</p>
       )}
 
-      {lastWinner && latest && (
-        <div className="lg-winner-banner lg-confetti">
-          <span className="lg-confetti-particles" aria-hidden="true">
-            {Array.from({ length: 14 }).map((_, k) => (
-              <i
-                key={k}
-                style={{ left: `${(k * 67) % 100}%`, animationDelay: `${(k % 7) * 0.14}s` }}
-              />
-            ))}
-          </span>
+      {showFeaturedBanner && (
+        <div className={`lg-winner-banner ${lastWinner ? 'lg-confetti' : 'is-saved'}`}>
+          {lastWinner && (
+            <span className="lg-confetti-particles" aria-hidden="true">
+              {Array.from({ length: 14 }).map((_, k) => (
+                <i
+                  key={k}
+                  style={{ left: `${(k * 67) % 100}%`, animationDelay: `${(k % 7) * 0.14}s` }}
+                />
+              ))}
+            </span>
+          )}
 
           <div className="lg-winner-top">
-            <span className="material-symbols-rounded lg-winner-icon" aria-hidden="true">celebration</span>
+            <span className="material-symbols-rounded lg-winner-icon" aria-hidden="true">
+              {lastWinner ? 'celebration' : 'emoji_events'}
+            </span>
             <div className="lg-winner-heading">
-              <strong>¡Victoria del Equipo {lastWinner}!</strong>
+              <strong>
+                {lastWinner
+                  ? `¡Victoria del Equipo ${featuredSide}!`
+                  : `Último resultado · Equipo ${featuredSide}`}
+              </strong>
               <span className="lg-winner-sub lg-num">
-                Ganadores ({formatDeltaSummary(winners, LP_WIN)} LP) · Perdedores ({formatDeltaSummary(losers, -LP_LOSS)} LP)
+                Ganadores ({formatDeltaSummary(winners, latest?.deltaW ?? LP_WIN)} LP) · Perdedores ({formatDeltaSummary(losers, latest?.deltaL ?? -LP_LOSS)} LP)
               </span>
             </div>
             {isAdmin && (
@@ -99,7 +136,7 @@ export function WinnerCard({
 
           <div className="lg-winner-players">
             {winners.map((p) => {
-              const delta = latest?.deltas?.[p.id] ?? LP_WIN
+              const delta = latest?.deltas?.[p.id] ?? latest?.deltaW ?? LP_WIN
               return (
                 <div key={p.id} className="lg-winner-chip">
                   <PlayerAvatarThumb player={p} size="sm" />
@@ -112,35 +149,46 @@ export function WinnerCard({
         </div>
       )}
 
-      {isAdmin && winHistory.length > 1 && (
+      {historyItems.length > 0 && (
         <div className="lg-subsection">
           <p className="lg-subsection-label">Historial reciente</p>
           <div className="lg-history-list">
-            {winHistory.slice(1).map((h) => (
-              <div key={h.key} className="lg-history-row">
-                <span className="material-symbols-rounded lg-history-icon" aria-hidden="true">history</span>
-                <span className="lg-history-text">
-                  Equipo {h.winner}{' '}
-                  <span className="lg-num">
-                    {h.deltas
-                      ? [...new Set(h.ids.map((id) => h.deltas[id]))]
-                          .map((v) => `${v > 0 ? '+' : ''}${v}`)
-                          .join('/')
-                      : `+${h.deltaW ?? WIN_PTS}/−${-(h.deltaL ?? -LOSS_PTS)}`}
-                  </span>{' '}
-                  · {h.names.join(', ')}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => onRequestUndo(h)}
-                  className="lg-btn lg-btn-ghost lg-btn-icon"
-                  title="Deshacer este registro"
-                  aria-label="Deshacer este registro"
-                >
-                  <span className="material-symbols-rounded">undo</span>
-                </button>
-              </div>
-            ))}
+            {historyItems.map((h) => {
+              const rowWinners = resolveEntryPlayers(h.ids, h.names, playerMap)
+              return (
+                <div key={h.key} className="lg-history-row">
+                  <div className="lg-history-head">
+                    <span className="material-symbols-rounded lg-history-icon" aria-hidden="true">history</span>
+                    <div className="lg-history-meta">
+                      <span className={`lg-history-team is-${String(h.winner ?? '').toLowerCase()}`}>
+                        Equipo {h.winner}
+                      </span>
+                      <span className="lg-history-deltas lg-num">{formatHistoryDelta(h)} LP</span>
+                    </div>
+                    {isAdmin && (
+                      <button
+                        type="button"
+                        onClick={() => onRequestUndo(h)}
+                        className="lg-btn lg-btn-ghost lg-btn-icon"
+                        title="Deshacer este registro"
+                        aria-label="Deshacer este registro"
+                      >
+                        <span className="material-symbols-rounded">undo</span>
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="lg-history-winners">
+                    {rowWinners.map((p) => (
+                      <div key={p.id} className="lg-history-chip">
+                        <PlayerAvatarThumb player={p} size="xs" />
+                        <span className="lg-history-chip-name">{p.name}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )
+            })}
           </div>
         </div>
       )}

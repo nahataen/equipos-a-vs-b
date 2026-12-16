@@ -1,17 +1,18 @@
 import { useState } from 'react'
 
 export function PlayerAvatarThumb({ player, size = 'md' }) {
-  const [failed, setFailed] = useState(false)
-  const hasPhoto = Boolean(player.avatar) && !failed
+  const [failedSrc, setFailedSrc] = useState(null)
+  const avatar = player?.avatar ?? ''
+  const hasPhoto = Boolean(avatar) && failedSrc !== avatar
 
   return (
     <span className={`lg-thumb lg-thumb-${size}`}>
       {hasPhoto ? (
         <img
-          src={player.avatar}
-          alt={player.name}
+          src={avatar}
+          alt={player?.name ?? 'Jugador'}
           referrerPolicy="no-referrer"
-          onError={() => setFailed(true)}
+          onError={() => setFailedSrc(avatar)}
         />
       ) : (
         <span className="lg-thumb-placeholder" aria-hidden="true">
