@@ -1,4 +1,33 @@
+import { useState } from 'react'
 import { MAX_TOTAL, getPuntos, getRank, rankShort } from '../utils/ranking.js'
+
+function RosterAvatar({ player, isAdmin, onAvatarClick }) {
+  const [imgFailed, setImgFailed] = useState(false)
+  const hasAvatar = Boolean(player.avatar) && !imgFailed
+
+  return (
+    <button
+      type="button"
+      onClick={() => onAvatarClick?.(player)}
+      className="lg-roster-avatar"
+      title={isAdmin ? `Cambiar foto de ${player.name}` : hasAvatar ? `Ver foto de ${player.name}` : player.name}
+      aria-label={`Foto de ${player.name}`}
+    >
+      {hasAvatar ? (
+        <img
+          src={player.avatar}
+          alt={player.name}
+          referrerPolicy="no-referrer"
+          onError={() => setImgFailed(true)}
+        />
+      ) : (
+        <span className="lg-roster-placeholder" aria-hidden="true">
+          <span className="material-symbols-rounded">person</span>
+        </span>
+      )}
+    </button>
+  )
+}
 
 export function MatchRosterCard({
   activePlayers,
@@ -10,6 +39,7 @@ export function MatchRosterCard({
   onAddPlayer,
   onRemoveFromMatch,
   onJoinMatch,
+  onAvatarClick,
 }) {
   return (
     <section id="partido" className="lg-panel">
@@ -57,6 +87,7 @@ export function MatchRosterCard({
       <div className="lg-roster-grid">
         {activePlayers.map((p) => (
           <div key={p.id} className="lg-roster-item">
+            <RosterAvatar player={p} isAdmin={isAdmin} onAvatarClick={onAvatarClick} />
             <span className="lg-roster-name">{p.name}</span>
             <span className="lg-roster-rank">{rankShort(getRank(getPuntos(p)))}</span>
             {isAdmin && (
@@ -82,10 +113,11 @@ export function MatchRosterCard({
 
       {inactivePlayers.length > 0 && (
         <div className="lg-subsection">
-          <p className="lg-subsection-label">Disponibles en el ranking</p>
+          <p className="lg-subsection-label">Jugadores registrados disponibles</p>
           <div className="lg-roster-grid">
             {inactivePlayers.map((p) => (
               <div key={p.id} className="lg-roster-item is-inactive">
+                <RosterAvatar player={p} isAdmin={isAdmin} onAvatarClick={onAvatarClick} />
                 <span className="lg-roster-name">{p.name}</span>
                 <span className="lg-roster-rank">{rankShort(getRank(getPuntos(p)))}</span>
                 {isAdmin && (

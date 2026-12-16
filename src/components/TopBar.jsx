@@ -1,20 +1,36 @@
-export function TopBar({ isAdmin, onOpenHelp, onOpenLogin, onLogout }) {
+const NAV_ITEMS = [
+  { id: 'partido', label: 'Partido' },
+  { id: 'ruleta', label: 'Ruleta' },
+  { id: 'ranking', label: 'Ranking' },
+  { id: 'reglas', label: 'Cómo funciona' },
+]
+
+export function TopBar({ activeSection, onSelectSection, isAdmin, onOpenLogin, onLogout }) {
   return (
     <header className="lg-topbar">
-      <a href="#partido" className="lg-brand">
+      <button
+        type="button"
+        onClick={() => onSelectSection('partido')}
+        className="lg-brand lg-brand-btn"
+      >
         <span className="lg-brand-mark" aria-hidden="true">
           <span className="material-symbols-rounded">swords</span>
         </span>
         <span className="lg-brand-text">Equipos A vs B</span>
-      </a>
+      </button>
 
       <nav className="lg-nav" aria-label="Secciones principales">
-        <a href="#partido" className="lg-nav-link">Partido</a>
-        <a href="#ruleta" className="lg-nav-link">Ruleta</a>
-        <a href="#ranking" className="lg-nav-link">Ranking</a>
-        <button type="button" onClick={onOpenHelp} className="lg-nav-link lg-nav-btn">
-          Cómo funciona
-        </button>
+        {NAV_ITEMS.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => onSelectSection(item.id)}
+            className={`lg-nav-link lg-nav-btn ${activeSection === item.id ? 'is-active' : ''}`}
+            aria-current={activeSection === item.id ? 'page' : undefined}
+          >
+            {item.label}
+          </button>
+        ))}
       </nav>
 
       <div className="lg-topbar-action">

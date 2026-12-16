@@ -1,33 +1,42 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { isSupabaseConfigured } from './lib/supabase.js'
 import { useAdminAuth } from './hooks/useAdminAuth.js'
 import { useRosterSync } from './hooks/useRosterSync.js'
 import { usePlayerMedia } from './hooks/usePlayerMedia.js'
 import { useMatchOutcomes } from './hooks/useMatchOutcomes.js'
 import { TopBar } from './components/TopBar.jsx'
+import { MobileSectionNav } from './components/MobileSectionNav.jsx'
 import { MatchRosterCard } from './components/MatchRosterCard.jsx'
 import { RouletteCard } from './components/RouletteCard.jsx'
 import { WinnerCard } from './components/WinnerCard.jsx'
 import { RankingCard } from './components/RankingCard.jsx'
+import { RulesView } from './components/RulesView.jsx'
 import { LoginModal } from './components/LoginModal.jsx'
-import { HelpModal } from './components/HelpModal.jsx'
 import { AvatarPreviewModal } from './components/AvatarPreviewModal.jsx'
 import { DeletePlayerModal } from './components/DeletePlayerModal.jsx'
 import { SupabaseNotice } from './components/SupabaseNotice.jsx'
 import { getGames, getPuntos, getWrOrNeg, isPlaced } from './utils/ranking.js'
 import liquidBackdrop from './assets/images/liquid_glass_backdrop_1797401646056.jpg'
 import './styles/layout.css'
+import './styles/sections.css'
 import './styles/buttons.css'
 import './styles/arena.css'
 import './styles/ranking.css'
 import './styles/ranking-tiers.css'
 import './styles/modals.css'
 
+const VALID_SECTIONS = new Set(['partido', 'ruleta', 'ranking', 'reglas'])
+
+const getHashSection = () => {
+  const hash = window.location.hash.replace('#', '')
+  return VALID_SECTIONS.has(hash) ? hash : 'partido'
+}
+
 function App() {
   const [teamA, setTeamA] = useState([])
   const [teamB, setTeamB] = useState([])
   const [status, setStatus] = useState('')
-  const [showHelp, setShowHelp] = useState(false)
+  const [activeSection, setActiveSection] = useState(getHashSection)
   const [avatarFor, setAvatarFor] = useState(null)
   const [preview, setPreview] = useState(null)
   const fileRef = useRef(null)
@@ -58,12 +67,25 @@ function App() {
     setStatus,
   })
 
+  const selectSection = useCallback((section) => {
+    if (!VALID_SECTIONS.has(section)) return
+    setActiveSection(section)
+    if (window.location.hash !== `#${section}`) {
+      window.history.replaceState(null, '', `#${section}`)
+    }
+  }, [])
+
+  useEffect(() => {
+    const onHashChange = () => setActiveSection(getHashSection())
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'Escape') {
         setPreview(null)
         auth.setShowLogin(false)
-        setShowHelp(false)
         roster.setDeleteTarget(null)
       }
     }
@@ -129,13 +151,16 @@ function App() {
       </div>
 
       <TopBar
+        activeSection={activeSection}
+        onSelectSection={selectSection}
         isAdmin={auth.isAdmin}
-        onOpenHelp={() => setShowHelp(true)}
         onOpenLogin={() => auth.setShowLogin(true)}
         onLogout={auth.logout}
       />
 
       <main className="lg-page">
+        <MobileSectionNav activeSection={activeSection} onSelectSection={selectSection} />
+
         {status && (
           <div className="lg-alert" role="status">
             <span className="material-symbols-rounded" aria-hidden="true">info</span>
@@ -143,10 +168,8 @@ function App() {
           </div>
         )}
 
-        {!isSupabaseConfigured && <SupabaseNotice />}
-
-        <div className="lg-grid">
-          <div className="lg-col">
+        {activeSection === 'partido' && (
+          <div className="lg-section-wrap">
             <MatchRosterCard
               activePlayers={roster.activePlayers}
               inactivePlayers={roster.inactivePlayers}
@@ -157,31 +180,42 @@ function App() {
               onAddPlayer={roster.addPlayer}
               onRemoveFromMatch={roster.removeFromMatch}
               onJoinMatch={roster.joinMatch}
+              onAvatarClick={onAvatarClick}
             />
-
-            <RouletteCard
-              activeCount={roster.activePlayers.length}
-              teamA={teamA}
-              teamB={teamB}
-              spinning={outcomes.spinning}
-              isAdmin={auth.isAdmin}
-              onClearTeams={outcomes.clearTeams}
-              onAssignRandom={outcomes.assignRandom}
-              onAssignBalanced={outcomes.assignBalanced}
-            />
+            {!isSupabaseConfigured && <SupabaseNotice />}
           </div>
+        )}
 
-          <div className="lg-col">
-            <WinnerCard
-              teamA={teamA}
-              teamB={teamB}
-              lastWinner={outcomes.lastWinner}
-              winHistory={outcomes.winHistory}
-              isAdmin={auth.isAdmin}
-              onRegisterWin={outcomes.registerWin}
-              onUndoWin={outcomes.undoWin}
-            />
+        {activeSection === 'ruleta' && (
+          <div className="lg-grid">
+            <div className="lg-col">
+              <RouletteCard
+                activeCount={roster.activePlayers.length}
+                teamA={teamA}
+                teamB={teamB}
+                spinning={outcomes.spinning}
+                isAdmin={auth.isAdmin}
+                onClearTeams={outcomes.clearTeams}
+                onAssignRandom={outcomes.assignRandom}
+                onAssignBalanced={outcomes.assignBalanced}
+              />
+            </div>
+            <div className="lg-col">
+              <WinnerCard
+                teamA={teamA}
+                teamB={teamB}
+                lastWinner={outcomes.lastWinner}
+                winHistory={outcomes.winHistory}
+                isAdmin={auth.isAdmin}
+                onRegisterWin={outcomes.registerWin}
+                onUndoWin={outcomes.undoWin}
+              />
+            </div>
+          </div>
+        )}
 
+        {activeSection === 'ranking' && (
+          <div className="lg-section-wrap">
             <RankingCard
               ranking={ranking}
               placement={placement}
@@ -193,7 +227,13 @@ function App() {
               onRequestDelete={roster.requestDeleteFromRanking}
             />
           </div>
-        </div>
+        )}
+
+        {activeSection === 'reglas' && (
+          <div className="lg-section-wrap">
+            <RulesView />
+          </div>
+        )}
 
         <input
           ref={fileRef}
@@ -215,8 +255,6 @@ function App() {
             onClose={auth.closeLogin}
           />
         )}
-
-        {showHelp && <HelpModal onClose={() => setShowHelp(false)} />}
 
         <AvatarPreviewModal preview={preview} onClose={() => setPreview(null)} />
 
