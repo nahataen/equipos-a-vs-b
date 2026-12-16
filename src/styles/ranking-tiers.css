@@ -1,0 +1,112 @@
+/* Tier border accents, holographic #1 shimmer, and hot/cold streak states */
+.lg-rank-row.is-top {
+  overflow: hidden;
+  isolation: isolate;
+  border-color: rgba(125, 211, 252, 0.48);
+  background:
+    linear-gradient(115deg, rgba(56, 189, 248, 0.16), rgba(45, 212, 191, 0.14) 45%, rgba(167, 139, 250, 0.14) 80%),
+    rgba(255, 255, 255, 0.06);
+  background-size: 220% 220%;
+  animation: lgRankIn 0.35s ease both, lgHoloShift 6s ease-in-out infinite alternate;
+}
+
+.lg-rank-row.is-top::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.18) 50%, transparent 65%);
+  transform: translateX(-130%);
+  animation: lgHoloSweep 5s ease-in-out infinite;
+}
+
+@keyframes lgHoloShift {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+@keyframes lgHoloSweep {
+  0% { transform: translateX(-130%); }
+  45%, 100% { transform: translateX(130%); }
+}
+
+.lg-sparks {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.lg-sparks i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(224, 242, 254, 0.85);
+  animation: lgTwinkle 2.6s ease-in-out infinite;
+}
+
+@keyframes lgTwinkle {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.85; }
+}
+
+.lg-rank-row.tier-hierro { border-color: rgba(148, 163, 184, 0.25); }
+.lg-rank-row.tier-bronce { border-color: rgba(217, 119, 6, 0.38); }
+.lg-rank-row.tier-plata { border-color: rgba(203, 213, 225, 0.38); }
+.lg-rank-row.tier-oro { border-color: rgba(251, 191, 36, 0.44); }
+.lg-rank-row.tier-platino { border-color: rgba(45, 212, 191, 0.44); }
+.lg-rank-row.tier-esmeralda { border-color: rgba(52, 211, 153, 0.46); }
+.lg-rank-row.tier-diamante { border-color: rgba(56, 189, 248, 0.5); }
+.lg-rank-row.tier-maestro {
+  border-color: rgba(167, 139, 250, 0.56);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 24px rgba(139, 92, 246, 0.18);
+}
+
+.lg-rank-row.tier-hierro .lg-rank-tier { color: #94a3b8; }
+.lg-rank-row.tier-bronce .lg-rank-tier { color: #f59e0b; }
+.lg-rank-row.tier-plata .lg-rank-tier { color: #cbd5e1; }
+.lg-rank-row.tier-oro .lg-rank-tier { color: #fbbf24; }
+.lg-rank-row.tier-platino .lg-rank-tier { color: #2dd4bf; }
+.lg-rank-row.tier-esmeralda .lg-rank-tier { color: #34d399; }
+.lg-rank-row.tier-diamante .lg-rank-tier { color: #38bdf8; }
+.lg-rank-row.tier-maestro .lg-rank-tier { color: #c4b5fd; }
+
+.lg-rank-row.on-fire {
+  background: linear-gradient(90deg, rgba(249, 115, 22, 0.14), rgba(255, 255, 255, 0.04) 70%);
+}
+
+.lg-rank-row.on-cold {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.14), rgba(255, 255, 255, 0.04) 70%);
+}
+
+.lg-rank-row.on-fire .lg-avatar {
+  border-color: rgba(251, 146, 60, 0.75);
+}
+
+.lg-rank-row.on-cold .lg-avatar {
+  border-color: rgba(56, 189, 248, 0.75);
+}
+
+.lg-streak,
+.lg-penta-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.lg-streak .material-symbols-rounded,
+.lg-penta-tag .material-symbols-rounded {
+  font-size: 15px;
+}
+
+.lg-streak.is-fire { color: #fb923c; }
+.lg-streak.is-cold { color: #38bdf8; }
+.lg-penta-tag { color: #c4b5fd; }
+
+.lg-out-tag {
+  font-size: 12px;
+  color: var(--text-muted);
+}

@@ -1,0 +1,228 @@
+/* Leaderboard container, rows, avatars, and inline tabular stats */
+.lg-rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+  max-height: min(58vh, 540px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 4px;
+  overscroll-behavior: contain;
+}
+
+.lg-rank-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-card);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background 160ms ease, border-color 160ms ease;
+  animation: lgRankIn 0.35s ease both;
+}
+
+.lg-rank-row:hover {
+  background: rgba(255, 255, 255, 0.075);
+  transform: translateY(-1px);
+}
+
+@keyframes lgRankIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.lg-pos {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+}
+
+.lg-pos.pos-1 {
+  background: rgba(251, 191, 36, 0.2);
+  border-color: rgba(251, 191, 36, 0.5);
+  color: #fde68a;
+}
+
+.lg-pos.pos-2 {
+  background: rgba(226, 232, 240, 0.16);
+  border-color: rgba(226, 232, 240, 0.42);
+  color: #f1f5f9;
+}
+
+.lg-pos.pos-3 {
+  background: rgba(217, 119, 6, 0.22);
+  border-color: rgba(217, 119, 6, 0.46);
+  color: #fdba74;
+}
+
+.lg-avatar {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  border: 1px solid var(--glass-border-strong);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.lg-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lg-avatar-fallback {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.lg-avatar-edit {
+  position: absolute;
+  inset: auto 0 0 0;
+  background: rgba(8, 12, 20, 0.76);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  padding: 2px 0;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.lg-avatar:hover .lg-avatar-edit,
+.lg-avatar:focus-visible .lg-avatar-edit {
+  opacity: 1;
+}
+
+.lg-avatar-edit .material-symbols-rounded {
+  font-size: 14px;
+}
+
+.lg-rank-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lg-rank-name-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lg-player-name,
+.lg-name-btn {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.lg-name-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.lg-name-btn:hover {
+  color: var(--accent-primary);
+  text-decoration: underline;
+}
+
+.lg-rank-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.lg-rank-tier {
+  font-weight: 600;
+  color: var(--accent-primary);
+}
+
+.lg-meta-sep {
+  color: var(--text-muted);
+}
+
+.lg-stats-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-secondary);
+}
+
+.lg-stats-inline .is-win { color: var(--semantic-win); font-weight: 600; }
+.lg-stats-inline .is-loss { color: var(--semantic-loss); font-weight: 600; }
+.lg-stats-inline .is-wr { color: var(--text-secondary); }
+
+.lg-rank-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.lg-tier-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.lg-stepper {
+  display: inline-flex;
+  border: 1px solid var(--glass-border);
+  border-radius: 9px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.lg-stepper button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 600;
+  width: 28px;
+  height: 32px;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.lg-stepper button:hover {
+  background: var(--glass-surface-hover);
+  color: var(--text-primary);
+}
+
+@media (max-width: 640px) {
+  .lg-rank-list { max-height: none; }
+  .lg-rank-row { padding: 10px 12px; gap: 10px; }
+  .lg-tier-label { display: none; }
+}
