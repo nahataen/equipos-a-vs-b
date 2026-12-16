@@ -1,3 +1,16 @@
+import { RankEmblem } from './RankEmblem.jsx'
+
+const TIER_ROWS = [
+  { name: 'Hierro', range: '0 – 399', divs: 'IV, III, II, I' },
+  { name: 'Bronce', range: '400 – 799', divs: 'IV, III, II, I' },
+  { name: 'Plata', range: '800 – 1199', divs: 'IV, III, II, I' },
+  { name: 'Oro', range: '1200 – 1599', divs: 'IV, III, II, I' },
+  { name: 'Platino', range: '1600 – 1999', divs: 'IV, III, II, I' },
+  { name: 'Esmeralda', range: '2000 – 2399', divs: 'IV, III, II, I' },
+  { name: 'Diamante', range: '2400 – 2799', divs: 'IV, III, II, I' },
+  { name: 'Maestro', range: '2800+', divs: 'Sin divisiones' },
+]
+
 export function RulesView() {
   return (
     <section className="lg-panel">
@@ -50,14 +63,18 @@ export function RulesView() {
               <tr><th>Tier</th><th>Puntos</th><th>Divisiones</th></tr>
             </thead>
             <tbody>
-              <tr><td>Hierro</td><td className="lg-num">0 – 399</td><td>IV, III, II, I</td></tr>
-              <tr><td>Bronce</td><td className="lg-num">400 – 799</td><td>IV, III, II, I</td></tr>
-              <tr><td>Plata</td><td className="lg-num">800 – 1199</td><td>IV, III, II, I</td></tr>
-              <tr><td>Oro</td><td className="lg-num">1200 – 1599</td><td>IV, III, II, I</td></tr>
-              <tr><td>Platino</td><td className="lg-num">1600 – 1999</td><td>IV, III, II, I</td></tr>
-              <tr><td>Esmeralda</td><td className="lg-num">2000 – 2399</td><td>IV, III, II, I</td></tr>
-              <tr><td>Diamante</td><td className="lg-num">2400 – 2799</td><td>IV, III, II, I</td></tr>
-              <tr><td>Maestro</td><td className="lg-num">2800+</td><td>Sin divisiones</td></tr>
+              {TIER_ROWS.map((t) => (
+                <tr key={t.name}>
+                  <td>
+                    <span className="lg-tier-cell">
+                      <RankEmblem tier={t.name} size={24} title={`Escudo ${t.name}`} />
+                      <span>{t.name}</span>
+                    </span>
+                  </td>
+                  <td className="lg-num">{t.range}</td>
+                  <td>{t.divs}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>

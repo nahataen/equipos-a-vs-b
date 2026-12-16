@@ -1,21 +1,29 @@
 import { LP_LOSS, LP_WIN, LOSS_PTS, WIN_PTS } from '../utils/ranking.js'
+import { PlayerAvatarThumb } from './PlayerAvatarThumb.jsx'
 
 export function WinnerCard({
+  allPlayers = [],
   teamA,
   teamB,
   lastWinner,
   winHistory,
   isAdmin,
   onRegisterWin,
-  onUndoWin,
+  onRequestUndo,
 }) {
+  const latest = winHistory[0]
+  const playerMap = new Map(allPlayers.map((p) => [p.id, p]))
+  const activeWinners = lastWinner === 'A' ? teamA : teamB
+  const winners =
+    activeWinners.length > 0
+      ? activeWinners
+      : (latest?.ids ?? []).map((id, idx) => playerMap.get(id) ?? { id, name: latest?.names?.[idx] ?? 'Jugador' })
+  const losers = lastWinner === 'A' ? teamB : teamA
+
   const formatDeltaSummary = (arr, fallback) => {
-    const vals = [...new Set(arr.map((p) => winHistory[0]?.deltas?.[p.id] ?? fallback))]
+    const vals = [...new Set(arr.map((p) => latest?.deltas?.[p.id] ?? fallback))]
     return vals.map((v) => `${v > 0 ? '+' : ''}${v}`).join('/')
   }
-
-  const winners = lastWinner === 'A' ? teamA : teamB
-  const losers = lastWinner === 'A' ? teamB : teamA
 
   return (
     <section className="lg-panel">
@@ -57,7 +65,7 @@ export function WinnerCard({
         <p className="lg-subtitle" style={{ marginTop: 10 }}>Solo el admin registra el resultado oficial.</p>
       )}
 
-      {lastWinner && winHistory.length > 0 && (
+      {lastWinner && latest && (
         <div className="lg-winner-banner lg-confetti">
           <span className="lg-confetti-particles" aria-hidden="true">
             {Array.from({ length: 14 }).map((_, k) => (
@@ -67,29 +75,40 @@ export function WinnerCard({
               />
             ))}
           </span>
-          <span className="material-symbols-rounded lg-winner-icon" aria-hidden="true">celebration</span>
-          <div className="lg-winner-copy">
-            <strong>¡Victoria del Equipo {lastWinner}!</strong>
-            <div className="lg-winner-deltas">
-              <span className="lg-num">
-                {formatDeltaSummary(winners, LP_WIN)} LP: {winners.map((p) => p.name).join(', ')}
-              </span>
-              <span className="lg-num">
-                {formatDeltaSummary(losers, -LP_LOSS)} LP: {losers.map((p) => p.name).join(', ') || '—'}
+
+          <div className="lg-winner-top">
+            <span className="material-symbols-rounded lg-winner-icon" aria-hidden="true">celebration</span>
+            <div className="lg-winner-heading">
+              <strong>¡Victoria del Equipo {lastWinner}!</strong>
+              <span className="lg-winner-sub lg-num">
+                Ganadores ({formatDeltaSummary(winners, LP_WIN)} LP) · Perdedores ({formatDeltaSummary(losers, -LP_LOSS)} LP)
               </span>
             </div>
+            {isAdmin && (
+              <button
+                type="button"
+                onClick={() => onRequestUndo(latest)}
+                className="lg-btn lg-btn-glass lg-btn-sm"
+                title="Deshacer este registro"
+              >
+                <span className="material-symbols-rounded">undo</span>
+                <span>Deshacer</span>
+              </button>
+            )}
           </div>
-          {isAdmin && (
-            <button
-              type="button"
-              onClick={() => onUndoWin(winHistory[0])}
-              className="lg-btn lg-btn-glass lg-btn-sm"
-              title="Deshacer este registro"
-            >
-              <span className="material-symbols-rounded">undo</span>
-              <span>Deshacer</span>
-            </button>
-          )}
+
+          <div className="lg-winner-players">
+            {winners.map((p) => {
+              const delta = latest?.deltas?.[p.id] ?? LP_WIN
+              return (
+                <div key={p.id} className="lg-winner-chip">
+                  <PlayerAvatarThumb player={p} size="sm" />
+                  <span className="lg-winner-chip-name">{p.name}</span>
+                  <span className="lg-winner-chip-lp lg-num">+{delta} LP</span>
+                </div>
+              )
+            })}
+          </div>
         </div>
       )}
 
@@ -113,7 +132,7 @@ export function WinnerCard({
                 </span>
                 <button
                   type="button"
-                  onClick={() => onUndoWin(h)}
+                  onClick={() => onRequestUndo(h)}
                   className="lg-btn lg-btn-ghost lg-btn-icon"
                   title="Deshacer este registro"
                   aria-label="Deshacer este registro"

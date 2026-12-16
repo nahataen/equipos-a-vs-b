@@ -15,6 +15,7 @@ import { RulesView } from './components/RulesView.jsx'
 import { LoginModal } from './components/LoginModal.jsx'
 import { AvatarPreviewModal } from './components/AvatarPreviewModal.jsx'
 import { DeletePlayerModal } from './components/DeletePlayerModal.jsx'
+import { UndoWinModal } from './components/UndoWinModal.jsx'
 import { SupabaseNotice } from './components/SupabaseNotice.jsx'
 import { getGames, getPuntos, getWrOrNeg, isPlaced } from './utils/ranking.js'
 import liquidBackdrop from './assets/images/liquid_glass_backdrop_1797401646056.jpg'
@@ -90,11 +91,12 @@ function App() {
         setPreview(null)
         auth.setShowLogin(false)
         roster.setDeleteTarget(null)
+        outcomes.setUndoTarget(null)
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [auth, roster])
+  }, [auth, roster, outcomes])
 
   const onAvatarClick = (p) => {
     if (auth.isAdmin) {
@@ -214,13 +216,14 @@ function App() {
               />
 
               <WinnerCard
+                allPlayers={roster.allPlayers}
                 teamA={teamA}
                 teamB={teamB}
                 lastWinner={outcomes.lastWinner}
                 winHistory={outcomes.winHistory}
                 isAdmin={auth.isAdmin}
                 onRegisterWin={outcomes.registerWin}
-                onUndoWin={outcomes.undoWin}
+                onRequestUndo={outcomes.requestUndoWin}
               />
             </div>
           </div>
@@ -275,6 +278,12 @@ function App() {
           target={roster.deleteTarget}
           onConfirm={roster.confirmDeleteFromRanking}
           onCancel={() => roster.setDeleteTarget(null)}
+        />
+
+        <UndoWinModal
+          entry={outcomes.undoTarget}
+          onConfirm={outcomes.confirmUndoWin}
+          onCancel={() => outcomes.setUndoTarget(null)}
         />
       </main>
     </>

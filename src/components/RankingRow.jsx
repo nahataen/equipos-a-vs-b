@@ -13,6 +13,7 @@ import {
   rankLabel,
   rankShort,
 } from '../utils/ranking.js'
+import { RankEmblem } from './RankEmblem.jsx'
 
 export function RankingRow({
   player: p,
@@ -137,9 +138,16 @@ export function RankingRow({
       </div>
 
       <div className="lg-rank-actions">
-        <span className="lg-tier-label lg-num" title={unplaced ? 'Sin rango oficial' : rankLabel(r)}>
-          {unplaced ? `${total}/${MIN_GAMES}` : rankShort(r)}
-        </span>
+        <div className="lg-tier-badge" title={unplaced ? 'Sin rango oficial' : rankLabel(r)}>
+          <RankEmblem
+            tier={unplaced ? 'unplaced' : r.name}
+            size={30}
+            title={unplaced ? 'En colocación' : rankLabel(r)}
+          />
+          <span className="lg-tier-label lg-num">
+            {unplaced ? `${total}/${MIN_GAMES}` : rankShort(r)}
+          </span>
+        </div>
 
         {isAdmin && (
           <>

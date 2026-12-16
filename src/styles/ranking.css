@@ -1,14 +1,17 @@
-/* Leaderboard container, rows, avatars, and inline tabular stats */
-.lg-rank-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+/* Unified scroll container for ladder + placement (prevents nested scroll bugs) */
+.lg-ranking-scroll {
   margin-top: 8px;
-  max-height: min(70vh, 760px);
+  max-height: min(64vh, 660px);
   overflow-y: auto;
   overflow-x: hidden;
   padding-right: 4px;
   overscroll-behavior: contain;
+}
+
+.lg-rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .lg-rank-row {
@@ -192,6 +195,25 @@
   flex-shrink: 0;
 }
 
+.lg-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.lg-rank-emblem {
+  display: block;
+  flex-shrink: 0;
+}
+
+.lg-tier-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
 .lg-tier-label {
   font-size: 12px;
   font-weight: 600;
@@ -225,7 +247,7 @@
 }
 
 @media (max-width: 640px) {
-  .lg-rank-list { max-height: none; }
+  .lg-ranking-scroll { max-height: min(68vh, 560px); }
   .lg-rank-row { padding: 10px 12px; gap: 10px; }
   .lg-tier-label { display: none; }
 }

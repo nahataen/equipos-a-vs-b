@@ -31,6 +31,7 @@ export function useMatchOutcomes({
 }) {
   const [spinning, setSpinning] = useState(false)
   const [lastWinner, setLastWinner] = useState(null)
+  const [undoTarget, setUndoTarget] = useState(null)
   const [winHistory, setWinHistory] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem(LS_HISTORY) ?? '[]')
@@ -239,14 +240,29 @@ export function useMatchOutcomes({
     setStatus(`Se deshizo: Equipo ${entry.winner} (−1 win a: ${entry.names.join(', ')})`)
   }
 
+  const requestUndoWin = (entry) => {
+    if (!requireAdmin()) return
+    setUndoTarget(entry)
+  }
+
+  const confirmUndoWin = async () => {
+    if (!undoTarget) return
+    const entry = undoTarget
+    setUndoTarget(null)
+    await undoWin(entry)
+  }
+
   return {
     spinning,
     lastWinner,
     winHistory,
+    undoTarget,
+    setUndoTarget,
     clearTeams,
     assignBalanced,
     assignRandom,
     registerWin,
-    undoWin,
+    requestUndoWin,
+    confirmUndoWin,
   }
 }

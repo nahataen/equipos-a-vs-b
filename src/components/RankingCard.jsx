@@ -13,7 +13,7 @@ export function RankingCard({
   onRequestDelete,
 }) {
   return (
-    <section id="ranking" className="lg-panel lg-panel-grow">
+    <section id="ranking" className="lg-panel lg-panel-grow lg-ranking-panel">
       <div className="lg-panel-head">
         <div className="lg-panel-title-wrap">
           <span className="material-symbols-rounded lg-panel-icon" aria-hidden="true">leaderboard</span>
@@ -39,26 +39,28 @@ export function RankingCard({
       {ranking.length === 0 && placement.length === 0 ? (
         <p className="lg-empty-note">Sin jugadores registrados aún. Regístralos en el apartado Añadir jugadores.</p>
       ) : (
-        <>
-          <div className="lg-rank-list">
-            {ranking.map((p, i) => (
-              <RankingRow
-                key={p.id}
-                player={p}
-                posLabel={String(i + 1)}
-                index={i}
-                unplaced={false}
-                isActive={activeIds.includes(p.id)}
-                isAdmin={isAdmin}
-                onAvatarClick={onAvatarClick}
-                onBumpPenta={onBumpPenta}
-                onRequestDelete={onRequestDelete}
-              />
-            ))}
-          </div>
+        <div className="lg-ranking-scroll">
+          {ranking.length > 0 && (
+            <div className="lg-rank-list">
+              {ranking.map((p, i) => (
+                <RankingRow
+                  key={p.id}
+                  player={p}
+                  posLabel={String(i + 1)}
+                  index={i}
+                  unplaced={false}
+                  isActive={activeIds.includes(p.id)}
+                  isAdmin={isAdmin}
+                  onAvatarClick={onAvatarClick}
+                  onBumpPenta={onBumpPenta}
+                  onRequestDelete={onRequestDelete}
+                />
+              ))}
+            </div>
+          )}
 
           {placement.length > 0 && (
-            <div className="lg-subsection">
+            <div className={ranking.length > 0 ? 'lg-subsection' : ''}>
               <p className="lg-subsection-label">
                 En colocación (mínimo {MIN_GAMES} partidas para entrar a la tabla)
               </p>
@@ -80,7 +82,7 @@ export function RankingCard({
               </div>
             </div>
           )}
-        </>
+        </div>
       )}
     </section>
   )
