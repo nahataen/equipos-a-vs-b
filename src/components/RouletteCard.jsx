@@ -50,7 +50,7 @@ export function RouletteCard({
   onAssignBalanced,
 }) {
   return (
-    <section id="ruleta" className="lg-panel">
+    <section id="ruleta" className="lg-panel lg-roulette-panel">
       <div className="lg-panel-head">
         <div className="lg-panel-title-wrap">
           <span className="material-symbols-rounded lg-panel-icon" aria-hidden="true">casino</span>

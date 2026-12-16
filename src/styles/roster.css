@@ -189,7 +189,7 @@
 @media (min-width: 961px) {
   .lg-col-selector {
     position: relative;
-    min-height: 460px;
+    min-height: 0;
   }
 
   .lg-col-selector .lg-selector-panel {

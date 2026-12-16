@@ -203,7 +203,7 @@ function App() {
               />
             </div>
 
-            <div className="lg-col">
+            <div className="lg-col lg-col-arena">
               <RouletteCard
                 activeCount={roster.activePlayers.length}
                 teamA={teamA}

@@ -55,7 +55,7 @@ export function WinnerCard({
   const historyItems = showFeaturedBanner ? winHistory.slice(1) : winHistory
 
   return (
-    <section className="lg-panel">
+    <section className="lg-panel lg-winner-panel">
       <div className="lg-panel-head">
         <div className="lg-panel-title-wrap">
           <span className="material-symbols-rounded lg-panel-icon" aria-hidden="true">emoji_events</span>
@@ -139,7 +139,7 @@ export function WinnerCard({
               const delta = latest?.deltas?.[p.id] ?? latest?.deltaW ?? LP_WIN
               return (
                 <div key={p.id} className="lg-winner-chip">
-                  <PlayerAvatarThumb player={p} size="sm" />
+                  <PlayerAvatarThumb player={p} size="xs" />
                   <span className="lg-winner-chip-name">{p.name}</span>
                   <span className="lg-winner-chip-lp lg-num">+{delta} LP</span>
                 </div>
@@ -169,7 +169,7 @@ export function WinnerCard({
                       <button
                         type="button"
                         onClick={() => onRequestUndo(h)}
-                        className="lg-btn lg-btn-ghost lg-btn-icon"
+                        className="lg-btn lg-btn-ghost lg-btn-icon lg-history-undo"
                         title="Deshacer este registro"
                         aria-label="Deshacer este registro"
                       >

@@ -1,20 +1,20 @@
 /* Match Winner Banner, Confetti, and Recent History Winner Chips */
 .lg-thumb-xs {
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
 }
 
 .lg-thumb-xs .lg-thumb-placeholder .material-symbols-rounded {
-  font-size: 15px;
+  font-size: 13px;
 }
 
 .lg-winner-banner {
-  margin-top: 14px;
+  margin-top: 12px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 14px 16px;
+  gap: 9px;
+  padding: 11px 13px;
   border-radius: var(--radius-card);
   background: linear-gradient(135deg, rgba(52, 211, 153, 0.18), rgba(56, 189, 248, 0.14));
   border: 1px solid rgba(52, 211, 153, 0.4);
@@ -31,11 +31,11 @@
   z-index: 1;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .lg-winner-icon {
-  font-size: 26px;
+  font-size: 21px;
   color: var(--semantic-win);
   flex-shrink: 0;
 }
@@ -45,19 +45,19 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  font-size: 15px;
+  gap: 1px;
+  font-size: 14px;
 }
 
 .lg-winner-sub {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--text-secondary);
 }
 
 .lg-winner-players {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   position: relative;
   z-index: 1;
 }
@@ -65,22 +65,22 @@
 .lg-winner-chip {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 10px 5px 5px;
-  border-radius: 11px;
+  gap: 6px;
+  padding: 3px 8px 3px 3px;
+  border-radius: 9px;
   background: rgba(8, 12, 20, 0.56);
   border: 1px solid rgba(255, 255, 255, 0.13);
 }
 
 .lg-winner-chip-name {
   font-family: var(--font-display);
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .lg-winner-chip-lp {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--semantic-win);
 }
@@ -122,8 +122,8 @@
 .lg-history-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  max-height: 260px;
+  gap: 6px;
+  max-height: 195px;
   overflow-y: auto;
   padding-right: 4px;
   overscroll-behavior: contain;
@@ -132,8 +132,8 @@
 .lg-history-row {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px 12px;
+  gap: 6px;
+  padding: 7px 10px;
   border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -142,11 +142,11 @@
 .lg-history-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .lg-history-icon {
-  font-size: 17px;
+  font-size: 15px;
   color: var(--text-muted);
   flex-shrink: 0;
 }
@@ -157,8 +157,8 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
-  font-size: 13px;
+  gap: 5px;
+  font-size: 12px;
   color: var(--text-secondary);
 }
 
@@ -177,28 +177,71 @@
 }
 
 .lg-history-deltas {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-muted);
+}
+
+.lg-history-undo {
+  width: 28px;
+  height: 28px;
+}
+
+.lg-history-undo .material-symbols-rounded {
+  font-size: 16px;
 }
 
 .lg-history-winners {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
 
 .lg-history-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 3px 9px 3px 4px;
-  border-radius: 9px;
+  gap: 5px;
+  padding: 2px 7px 2px 3px;
+  border-radius: 7px;
   background: rgba(8, 12, 20, 0.48);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.lg-history-chip .lg-thumb-xs {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+}
+
+.lg-history-chip .lg-thumb-xs .lg-thumb-placeholder .material-symbols-rounded {
+  font-size: 12px;
+}
+
 .lg-history-chip-name {
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--text-primary);
+}
+
+@media (min-width: 961px) {
+  .lg-winner-panel {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .lg-winner-panel .lg-subsection {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lg-winner-panel .lg-history-list {
+    flex: 1;
+    min-height: 76px;
+    max-height: none;
+  }
 }
