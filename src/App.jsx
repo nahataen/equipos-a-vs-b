@@ -4,18 +4,17 @@ import { useAdminAuth } from './hooks/useAdminAuth.js'
 import { useRosterSync } from './hooks/useRosterSync.js'
 import { usePlayerMedia } from './hooks/usePlayerMedia.js'
 import { useMatchOutcomes } from './hooks/useMatchOutcomes.js'
+import { useChampionBans } from './hooks/useChampionBans.js'
 import { TopBar } from './components/TopBar.jsx'
 import { MobileSectionNav } from './components/MobileSectionNav.jsx'
 import { PlayersManageCard } from './components/PlayersManageCard.jsx'
 import { MatchSelectorCard } from './components/MatchSelectorCard.jsx'
 import { RouletteCard } from './components/RouletteCard.jsx'
 import { WinnerCard } from './components/WinnerCard.jsx'
+import { BansView } from './components/BansView.jsx'
 import { RankingCard } from './components/RankingCard.jsx'
 import { RulesView } from './components/RulesView.jsx'
-import { LoginModal } from './components/LoginModal.jsx'
-import { AvatarPreviewModal } from './components/AvatarPreviewModal.jsx'
-import { DeletePlayerModal } from './components/DeletePlayerModal.jsx'
-import { UndoWinModal } from './components/UndoWinModal.jsx'
+import { AppModals } from './components/AppModals.jsx'
 import { SupabaseNotice } from './components/SupabaseNotice.jsx'
 import { getGames, getPuntos, getWrOrNeg, isPlaced } from './utils/ranking.js'
 import liquidBackdrop from './assets/images/liquid_glass_backdrop_1797401646056.jpg'
@@ -28,7 +27,7 @@ import './styles/ranking.css'
 import './styles/ranking-tiers.css'
 import './styles/modals.css'
 
-const VALID_SECTIONS = new Set(['jugadores', 'ruleta', 'ranking', 'reglas'])
+const VALID_SECTIONS = new Set(['jugadores', 'ruleta', 'baneos', 'ranking', 'reglas'])
 
 const getHashSection = () => {
   const hash = window.location.hash.replace('#', '')
@@ -70,6 +69,12 @@ function App() {
     requireAdmin: auth.requireAdmin,
     setStatus,
   })
+  const bans = useChampionBans()
+
+  const handleRegisterWin = async (winner) => {
+    const ok = await outcomes.registerWin(winner)
+    if (ok) bans.clearBans()
+  }
 
   const selectSection = useCallback((section) => {
     if (!VALID_SECTIONS.has(section)) return
@@ -222,10 +227,27 @@ function App() {
                 lastWinner={outcomes.lastWinner}
                 winHistory={outcomes.winHistory}
                 isAdmin={auth.isAdmin}
-                onRegisterWin={outcomes.registerWin}
+                onRegisterWin={handleRegisterWin}
                 onRequestUndo={outcomes.requestUndoWin}
               />
             </div>
+          </div>
+        )}
+
+        {activeSection === 'baneos' && (
+          <div className="lg-section-wrap">
+            <BansView
+              champions={bans.champions}
+              loading={bans.loading}
+              error={bans.error}
+              onReload={bans.reloadChampions}
+              bans={bans.bans}
+              activeSide={bans.activeSide}
+              onSelectSide={bans.setActiveSide}
+              onToggleBan={bans.toggleBan}
+              onRemoveBan={bans.removeBan}
+              onClearBans={bans.clearBans}
+            />
           </div>
         )}
 
@@ -258,32 +280,12 @@ function App() {
           onChange={onAvatarFile}
         />
 
-        {auth.showLogin && !auth.isAdmin && (
-          <LoginModal
-            pw={auth.pw}
-            setPw={auth.setPw}
-            showPw={auth.showPw}
-            setShowPw={auth.setShowPw}
-            loginError={auth.loginError}
-            setLoginError={auth.setLoginError}
-            onSubmit={auth.login}
-            onClose={auth.closeLogin}
-          />
-        )}
-
-        <AvatarPreviewModal preview={preview} onClose={() => setPreview(null)} />
-
-        <DeletePlayerModal
-          key={roster.deleteTarget?.id ?? 'none'}
-          target={roster.deleteTarget}
-          onConfirm={roster.confirmDeleteFromRanking}
-          onCancel={() => roster.setDeleteTarget(null)}
-        />
-
-        <UndoWinModal
-          entry={outcomes.undoTarget}
-          onConfirm={outcomes.confirmUndoWin}
-          onCancel={() => outcomes.setUndoTarget(null)}
+        <AppModals
+          auth={auth}
+          roster={roster}
+          outcomes={outcomes}
+          preview={preview}
+          onClosePreview={() => setPreview(null)}
         />
       </main>
     </>

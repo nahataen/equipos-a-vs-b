@@ -1,6 +1,7 @@
 const MOBILE_TABS = [
   { id: 'jugadores', label: 'Añadir jugadores' },
   { id: 'ruleta', label: 'Ruleta' },
+  { id: 'baneos', label: 'Baneos' },
   { id: 'ranking', label: 'Ranking' },
   { id: 'reglas', label: 'Cómo funciona' },
 ]

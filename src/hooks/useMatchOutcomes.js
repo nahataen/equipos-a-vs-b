@@ -111,10 +111,10 @@ export function useMatchOutcomes({
   }
 
   const registerWin = async (winner) => {
-    if (!requireAdmin()) return
+    if (!requireAdmin()) return false
     const winners = winner === 'A' ? teamA : teamB
     const losers = winner === 'A' ? teamB : teamA
-    if (winners.length === 0) return
+    if (winners.length === 0) return false
     setLastWinner(winner)
     const deltas = {}
     for (const p of winners) deltas[p.id] = lpForWin(getStreak(p))
@@ -180,6 +180,7 @@ export function useMatchOutcomes({
       setTeamB((t) => t.map((p) => map.get(p.id) ?? p))
     }
     setWinHistory((prev) => [entry, ...prev].slice(0, 10))
+    return true
   }
 
   const undoWin = async (entry) => {
