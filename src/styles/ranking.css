@@ -100,12 +100,13 @@
 
 .lg-avatar-edit {
   position: absolute;
-  inset: auto 0 0 0;
-  background: rgba(8, 12, 20, 0.76);
+  inset: 0;
+  background: rgba(7, 10, 17, 0.58);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
   color: #fff;
   display: grid;
   place-items: center;
-  padding: 2px 0;
   opacity: 0;
   transition: opacity 150ms ease;
 }
@@ -116,7 +117,7 @@
 }
 
 .lg-avatar-edit .material-symbols-rounded {
-  font-size: 14px;
+  font-size: 18px;
 }
 
 .lg-rank-info {
@@ -136,8 +137,10 @@
 
 .lg-player-name,
 .lg-name-btn {
-  font-size: 15px;
+  font-family: var(--font-display);
+  font-size: 16px;
   font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
 }
 

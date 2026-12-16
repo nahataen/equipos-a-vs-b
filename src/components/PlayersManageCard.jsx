@@ -58,7 +58,8 @@ export function PlayersManageCard({
           {allPlayers.map((p) => {
             const w = p.wins ?? 0
             const l = getLosses(p)
-            const rank = rankShort(getRank(getPuntos(p)))
+            const pts = getPuntos(p)
+            const rank = rankShort(getRank(pts))
             return (
               <div key={p.id} className="lg-manage-card">
                 <button
@@ -69,19 +70,14 @@ export function PlayersManageCard({
                   aria-label={isAdmin ? `Cambiar foto de ${p.name}` : `Foto de ${p.name}`}
                 >
                   <PlayerAvatarThumb player={p} size="lg" />
-                  {isAdmin && (
-                    <span className="lg-avatar-edit" aria-hidden="true">
-                      <span className="material-symbols-rounded">photo_camera</span>
-                    </span>
-                  )}
                 </button>
 
                 <div className="lg-manage-info">
                   <span className="lg-manage-name">{p.name}</span>
-                  <span className="lg-manage-meta lg-num">
-                    {rank}
+                  <span className="lg-manage-meta">
+                    <span className="lg-manage-rank">{rank}</span>
                     <span aria-hidden="true">·</span>
-                    {w}W/{l}L
+                    <span className="lg-num">{w}W / {l}L</span>
                   </span>
                 </div>
 
@@ -90,16 +86,16 @@ export function PlayersManageCard({
                     <button
                       type="button"
                       onClick={() => onAvatarClick(p)}
-                      className="lg-btn lg-btn-ghost lg-btn-icon"
-                      title={`Subir foto de ${p.name}`}
-                      aria-label={`Subir foto de ${p.name}`}
+                      className="lg-card-action"
+                      title={`Cambiar foto de ${p.name}`}
+                      aria-label={`Cambiar foto de ${p.name}`}
                     >
-                      <span className="material-symbols-rounded">add_a_photo</span>
+                      <span className="material-symbols-rounded">photo_camera</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => onRequestDelete(p.id, p.name, w, l)}
-                      className="lg-btn lg-btn-ghost lg-btn-icon"
+                      className="lg-card-action is-danger"
                       title={`Borrar a ${p.name}`}
                       aria-label={`Borrar a ${p.name}`}
                     >

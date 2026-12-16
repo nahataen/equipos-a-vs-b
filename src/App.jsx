@@ -199,7 +199,9 @@ function App() {
                 onRemoveFromMatch={roster.removeFromMatch}
                 onGoToAddPlayers={() => selectSection('jugadores')}
               />
+            </div>
 
+            <div className="lg-col">
               <RouletteCard
                 activeCount={roster.activePlayers.length}
                 teamA={teamA}
@@ -210,9 +212,7 @@ function App() {
                 onAssignRandom={outcomes.assignRandom}
                 onAssignBalanced={outcomes.assignBalanced}
               />
-            </div>
 
-            <div className="lg-col">
               <WinnerCard
                 teamA={teamA}
                 teamB={teamB}
