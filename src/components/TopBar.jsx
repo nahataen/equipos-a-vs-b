@@ -1,5 +1,5 @@
 const NAV_ITEMS = [
-  { id: 'partido', label: 'Partido' },
+  { id: 'jugadores', label: 'Añadir jugadores' },
   { id: 'ruleta', label: 'Ruleta' },
   { id: 'ranking', label: 'Ranking' },
   { id: 'reglas', label: 'Cómo funciona' },
@@ -10,7 +10,7 @@ export function TopBar({ activeSection, onSelectSection, isAdmin, onOpenLogin, o
     <header className="lg-topbar">
       <button
         type="button"
-        onClick={() => onSelectSection('partido')}
+        onClick={() => onSelectSection('jugadores')}
         className="lg-brand lg-brand-btn"
       >
         <span className="lg-brand-mark" aria-hidden="true">

@@ -59,12 +59,13 @@
 
 @media (max-width: 640px) {
   .lg-mobile-nav {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    display: flex;
     gap: 6px;
     padding: 6px;
     margin-bottom: 14px;
     border-radius: 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
     background: var(--glass-surface);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow-sm);
@@ -72,9 +73,14 @@
     backdrop-filter: var(--glass-blur);
   }
 
+  .lg-mobile-nav::-webkit-scrollbar {
+    display: none;
+  }
+
   .lg-mobile-tab {
+    flex: 1 0 auto;
     height: 40px;
-    padding: 0 6px;
+    padding: 0 12px;
     border-radius: 11px;
     border: 1px solid transparent;
     background: transparent;

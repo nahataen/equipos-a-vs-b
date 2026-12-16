@@ -130,19 +130,11 @@ export function useRosterSync({ requireAdmin, setStatus, setTeamA, setTeamB }) {
 
     const existing = list.find((p) => p.name.toLowerCase() === clean.toLowerCase())
     if (existing) {
-      if (!currentActive.includes(existing.id)) {
-        if (currentActive.length >= MAX_TOTAL) {
-          setStatus(`Partido lleno: máximo ${MAX_TOTAL} (5v5)`)
-          return
-        }
+      if (!currentActive.includes(existing.id) && currentActive.length < MAX_TOTAL) {
         setActiveIds([...currentActive, existing.id])
       }
-      setStatus(`"${existing.name}" ya estaba en ranking, entró al partido.`)
+      setStatus(`"${existing.name}" ya está registrado.`)
       setName('')
-      return
-    }
-    if (currentActive.length >= MAX_TOTAL) {
-      setStatus(`Máximo ${MAX_TOTAL} jugadores en partido (5 vs 5)`)
       return
     }
     if (isSupabaseConfigured) {
@@ -153,8 +145,10 @@ export function useRosterSync({ requireAdmin, setStatus, setTeamA, setTeamB }) {
             const fresh = await fetchFreshPlayers()
             const dup = fresh.find((p) => p.name.toLowerCase() === clean.toLowerCase())
             if (dup) {
-              setActiveIds((prev) => (prev.includes(dup.id) ? prev : [...prev, dup.id]))
-              setStatus(`"${dup.name}" ya estaba en ranking, entró al partido.`)
+              if (currentActive.length < MAX_TOTAL) {
+                setActiveIds((prev) => (prev.includes(dup.id) ? prev : [...prev, dup.id]))
+              }
+              setStatus(`"${dup.name}" ya está registrado.`)
               setName('')
               return
             }
@@ -163,12 +157,18 @@ export function useRosterSync({ requireAdmin, setStatus, setTeamA, setTeamB }) {
         setStatus(error.message)
       } else if (data && data[0]) {
         setAllPlayers((prev) => [...prev, data[0]])
-        setActiveIds((prev) => [...prev, data[0].id])
+        if (currentActive.length < MAX_TOTAL) {
+          setActiveIds((prev) => [...prev, data[0].id])
+        }
+        setStatus(`Jugador "${data[0].name}" registrado.`)
       }
     } else {
       const np = { id: uid(), name: clean, wins: 0, losses: 0, points: 400, streak: 0, pentakills: 0, mmr: 1000 }
       setAllPlayers((prev) => [...prev, np])
-      setActiveIds((prev) => [...prev, np.id])
+      if (currentActive.length < MAX_TOTAL) {
+        setActiveIds((prev) => [...prev, np.id])
+      }
+      setStatus(`Jugador "${np.name}" registrado.`)
     }
     setName('')
   }

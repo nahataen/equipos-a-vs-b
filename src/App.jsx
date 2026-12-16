@@ -6,7 +6,8 @@ import { usePlayerMedia } from './hooks/usePlayerMedia.js'
 import { useMatchOutcomes } from './hooks/useMatchOutcomes.js'
 import { TopBar } from './components/TopBar.jsx'
 import { MobileSectionNav } from './components/MobileSectionNav.jsx'
-import { MatchRosterCard } from './components/MatchRosterCard.jsx'
+import { PlayersManageCard } from './components/PlayersManageCard.jsx'
+import { MatchSelectorCard } from './components/MatchSelectorCard.jsx'
 import { RouletteCard } from './components/RouletteCard.jsx'
 import { WinnerCard } from './components/WinnerCard.jsx'
 import { RankingCard } from './components/RankingCard.jsx'
@@ -20,16 +21,18 @@ import liquidBackdrop from './assets/images/liquid_glass_backdrop_1797401646056.
 import './styles/layout.css'
 import './styles/sections.css'
 import './styles/buttons.css'
+import './styles/roster.css'
 import './styles/arena.css'
 import './styles/ranking.css'
 import './styles/ranking-tiers.css'
 import './styles/modals.css'
 
-const VALID_SECTIONS = new Set(['partido', 'ruleta', 'ranking', 'reglas'])
+const VALID_SECTIONS = new Set(['jugadores', 'ruleta', 'ranking', 'reglas'])
 
 const getHashSection = () => {
   const hash = window.location.hash.replace('#', '')
-  return VALID_SECTIONS.has(hash) ? hash : 'partido'
+  if (hash === 'partido') return 'jugadores'
+  return VALID_SECTIONS.has(hash) ? hash : 'jugadores'
 }
 
 function App() {
@@ -168,19 +171,16 @@ function App() {
           </div>
         )}
 
-        {activeSection === 'partido' && (
+        {activeSection === 'jugadores' && (
           <div className="lg-section-wrap">
-            <MatchRosterCard
-              activePlayers={roster.activePlayers}
-              inactivePlayers={roster.inactivePlayers}
-              mode={mode}
+            <PlayersManageCard
+              allPlayers={roster.allPlayers}
               isAdmin={auth.isAdmin}
               name={roster.name}
               setName={roster.setName}
               onAddPlayer={roster.addPlayer}
-              onRemoveFromMatch={roster.removeFromMatch}
-              onJoinMatch={roster.joinMatch}
               onAvatarClick={onAvatarClick}
+              onRequestDelete={roster.requestDeleteFromRanking}
             />
             {!isSupabaseConfigured && <SupabaseNotice />}
           </div>
@@ -189,6 +189,17 @@ function App() {
         {activeSection === 'ruleta' && (
           <div className="lg-grid">
             <div className="lg-col">
+              <MatchSelectorCard
+                allPlayers={roster.allPlayers}
+                activeIds={roster.activeIds}
+                activeCount={roster.activePlayers.length}
+                mode={mode}
+                isAdmin={auth.isAdmin}
+                onJoinMatch={roster.joinMatch}
+                onRemoveFromMatch={roster.removeFromMatch}
+                onGoToAddPlayers={() => selectSection('jugadores')}
+              />
+
               <RouletteCard
                 activeCount={roster.activePlayers.length}
                 teamA={teamA}
@@ -200,6 +211,7 @@ function App() {
                 onAssignBalanced={outcomes.assignBalanced}
               />
             </div>
+
             <div className="lg-col">
               <WinnerCard
                 teamA={teamA}

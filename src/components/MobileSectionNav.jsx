@@ -1,8 +1,8 @@
 const MOBILE_TABS = [
-  { id: 'partido', label: 'Partido' },
+  { id: 'jugadores', label: 'Añadir jugadores' },
   { id: 'ruleta', label: 'Ruleta' },
   { id: 'ranking', label: 'Ranking' },
-  { id: 'reglas', label: 'Reglas' },
+  { id: 'reglas', label: 'Cómo funciona' },
 ]
 
 export function MobileSectionNav({ activeSection, onSelectSection }) {

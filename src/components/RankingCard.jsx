@@ -37,7 +37,7 @@ export function RankingCard({
       </p>
 
       {ranking.length === 0 && placement.length === 0 ? (
-        <p className="lg-empty-note">Sin jugadores registrados aún. Agrega jugadores en el panel de partido.</p>
+        <p className="lg-empty-note">Sin jugadores registrados aún. Regístralos en el apartado Añadir jugadores.</p>
       ) : (
         <>
           <div className="lg-rank-list">
